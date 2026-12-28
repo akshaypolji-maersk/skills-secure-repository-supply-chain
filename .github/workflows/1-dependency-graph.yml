@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "code/src/AttendeeSite/**"
+      - ".github/workflows/1-dependency-graph.yml"
 
 permissions:
   contents: read
@@ -91,14 +92,13 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
-          vars: |
-            step_number: 1
-            results_table:
-              - description: "Checked that package-lock.json has valid JSON structure"
-                passed: ${{ steps.check-json-structure.outcome == 'success' }}
-              - description: "Checked for follow-redirects version 1.14.1 in package-lock.json"
-                passed: ${{ steps.check-keyphrase.outcome == 'success' }}
+          body: |
+            ## Step 1 - ${{ steps.check-json-structure.outcome == 'success' && steps.check-keyphrase.outcome == 'success' && 'Passed ✅' || 'Fail ❌' }}
+
+            | Status | Description |
+            | ------ | ----------- |
+            | ${{ steps.check-json-structure.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked that package-lock.json has valid JSON structure |
+            | ${{ steps.check-keyphrase.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for follow-redirects version 1.14.1 in package-lock.json |
 
       # END: Check practical exercise
 
